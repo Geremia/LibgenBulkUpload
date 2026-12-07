@@ -105,7 +105,7 @@ for f in files:
     # if in DB
     try:
         print('Checking if already in DB.\t', end='')
-        WebDriverWait(driver,1).until(EC.presence_of_element_located((By.PARTIAL_LINK_TEXT, "Such a file is already in database.")))
+        WebDriverWait(driver,1).until(EC.presence_of_element_located((By.XPATH, "//*[contains(text(), 'Such a file is already in database.')]")))
         print('Yes. Moving to uploaded dir.')
         os.rename(upload_dir+f, uploaded_dir+f)
         continue
