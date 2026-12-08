@@ -7,7 +7,6 @@ import re
 from selenium import webdriver
 from selenium.common.exceptions import TimeoutException
 from selenium.webdriver.common.by import By
-from selenium.webdriver.firefox.service import Service
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import WebDriverWait
 from ftplib import FTP
@@ -32,8 +31,7 @@ libgen_url = 'https://libgen.' + libgen_TLD + '/'
 
 def login():
     global driver
-    firefox_service = Service(executable_path="/usr/bin/geckodriver")
-    driver = webdriver.Firefox(service = firefox_service)
+    driver = webdriver.Firefox()
     print("Logging in. ", end='')
     driver.get(libgen_url + 'community/ucp.php?mode=login')
     driver.find_element(By.ID, value='username').send_keys('genesis')
